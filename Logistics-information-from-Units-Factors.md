@@ -1,0 +1,79 @@
+# welcome the tax reform of the factors
+
+The Attribution Reduction of Factors on the National Costs on Good Will on the issue of the eclecticism sectors of the employments reform of the factors of scientific reform reform using the documentation on economic observation in creating the economy eventually the function in which it does not It will harm carriers to deliver the producers more through the policy in which other mentors under reform.
+
+```Rd
+\name{factor.loglik.max}
+\alias{factor.loglik.max}
+%- Also NEED an '\alias' for EACH other topic documented here.
+\title{
+%%  ~~function to do ... ~~
+}
+\description{
+%%  ~~ A concise (1-5 lines) description of what the function does. ~~
+}
+\usage{
+factor.loglik.max(param, cyy)
+}
+%- maybe also 'usage' for other objects documented here.
+\arguments{
+  \item{param}{
+%%     ~~Describe \code{param} here~~
+}
+  \item{cyy}{
+%%     ~~Describe \code{cyy} here~~
+}
+}
+\details{
+%%  ~~ If necessary, more details than the description above ~~
+}
+\value{
+%%  ~Describe the value returned
+%%  If it is a LIST, use
+%%  \item{comp1 }{Description of 'comp1'}
+%%  \item{comp2 }{Description of 'comp2'}
+%% ...
+}
+\references{
+%% ~put references to the literature/web site here ~
+}
+\author{
+%%  ~~who you are~~
+}
+\note{
+%%  ~~further notes~~
+}
+
+%% ~Make other sections like Warning with \section{Warning }{....} ~
+
+\seealso{
+%% ~~objects to See Also as \code{\link{help}}, ~~~
+}
+\examples{
+##---- Should be DIRECTLY executable !! ----
+##-- ==>  Define data, use random,
+##--	or do  help(data=index)  for the standard data sets.
+
+## The function is currently defined as
+function (param, cyy) 
+{
+    beta.vec <- param[1:36]
+    beta.mat <- matrix(beta.vec, 4, 9)
+    tau2 <- param[37:45]
+    tau2.mat <- diag(tau2)
+    Sig <- tau2.mat + t(beta.mat) \%*\% beta.mat
+    loglik <- -145/2 * log(det(Sig)) - 145/2 * sum(diag(solve(Sig, 
+        cyy)))
+    return(loglik)
+  }
+}
+% Add one or more standard keywords, see file 'KEYWORDS' in the
+% R documentation directory (show via RShowDoc("KEYWORDS")):
+% \keyword{ ~kwd1 }
+% \keyword{ ~kwd2 }
+% Use only one keyword per line.
+% For non-standard keywords, use \concept instead of \keyword:
+% \concept{ ~cpt1 }
+% \concept{ ~cpt2 }
+% Use only one concept per line.
+```
